@@ -28,5 +28,23 @@ namespace SchoolApi.Infrastructure.Interfaces
                 .FromSqlRaw("EXEC Get_Assigned_Subject_Teacher_Details")
                 .ToListAsync();
         }
+        public async Task<IEnumerable<StudentMarksDto>> GetStudentMarksReportAsync()
+        {
+            var result = await (
+                from sm in _context.StudentMarks
+                join s in _context.Students on sm.StudentId equals s.StudentId
+                join su in _context.subjects on sm.SubjectId equals su.SubjectId
+                join cl in _context.classes on s.ClassId equals cl.ClassId
+                select new StudentMarksDto
+                {
+                    StudentName = s.Name,
+                    SubjectName = su.SubjectName,
+                    MarksObtained = sm.MarksObtained,
+                    TotalMarks = sm.TotalMarks
+                }
+            ).ToListAsync();
+
+            return result;
+        }
     }
 }

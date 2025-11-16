@@ -19,6 +19,7 @@ namespace SchoolApi.Controllers
             this.mapper = mapper;
             
         }
+
         [HttpGet]
         public  async Task<IActionResult> Get(string serch="",int page=1,int pageSize=10)
         {

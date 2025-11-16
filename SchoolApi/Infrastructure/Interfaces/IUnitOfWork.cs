@@ -7,5 +7,6 @@ namespace SchoolApi.Infrastructure.Interfaces
         IGenericRepository<T> Repository<T>() where T : class;
         Task<int> SaveAsync();
         Task<IEnumerable<AssignSubjectTeacherDto>> GetAssignedSubjectTeacherDetailsAsync();
+        Task<IEnumerable<StudentMarksDto>> GetStudentMarksReportAsync();
     }
 }
